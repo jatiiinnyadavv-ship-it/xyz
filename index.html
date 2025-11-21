@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Divuu… Please Man Jaa ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+/* BACKGROUND */
+body {
+    background: linear-gradient(135deg, #ffd6e8, #ff9ac9);
+    overflow: hidden;
+}
+
+/* FADE EFFECT */
+.fade-in { animation: fadeIn 1.2s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to {opacity: 1;} }
+
+/* NAME ANIMATION — HEARTBEAT + GLOW + SLIDE */
+.animate-name {
+    animation: glow 1.8s infinite alternate, slideIn 1.2s ease-out;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4f87; }
+    to { text-shadow: 0 0 30px #ff0077; }
+}
+@keyframes slideIn {
+    from { transform: translateX(-50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* BUTTONS */
+.btn:hover { transform: scale(1.15); }
+.btn-no { position: absolute; }
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: #ff4f87;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.8); opacity: 0; }
+}
+
+.hiddenPage { display: none; }
+
+/* LOADING SCREEN */
+.loadingText {
+    font-size: 30px;
+    color: white;
+    animation: blink 1s infinite alternate;
+}
+@keyframes blink {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgm" autoplay loop>
+  <source src="https://files.catbox.moe/7ci0xj.mp3" type="audio/mp3">
+</audio>
+
+<!-- 🌟 LOADING PAGE -->
+<div id="loadingPage" class="fade-in text-center">
+    <h1 class="loadingText">Divuu aa rahi hai… 💖</h1>
+</div>
+
+<!-- 🌟 MAIN PAGE -->
+<div id="mainPage" class="hiddenPage fade-in bg-white/40 backdrop-blur-xl p-8 rounded-3xl shadow-2xl text-center max-w-md border border-white/30">
+
+    <h1 class="text-3xl font-bold mb-4 text-pink-600 animate-name">
+        Divuu… Are you still angry? 😔💗
+    </h1>
+
+    <p class="text-lg text-gray-900 mb-6 leading-relaxed">
+        Meri cute si Divuu…  
+        Jaan, gussa ho jati ho tab bhi sabse zyada cute lagti ho.  
+        <br><br>
+        Chalo… ab ladayi khatam karein?  
+        Ek smile de do… sab set ho jayega 🤗❤️
+    </p>
+
+    <h2 class="text-xl font-semibold mb-3 text-pink-800">
+        Divuu, man gayi? 💖
+    </h2>
+
+    <div class="relative mt-4">
+        <button id="yesBtn"
+            class="btn bg-green-500 text-white font-semibold px-6 py-2 rounded-full shadow-md transition">
+            😘 Yes
+        </button>
+
+        <button id="noBtn"
+            class="btn-no bg-red-500 text-white font-semibold px-6 py-2 rounded-full shadow-md transition">
+            😤 No
+        </button>
+    </div>
+
+    <button id="sorryBtn"
+        class="mt-6 text-pink-700 underline font-semibold">
+        Read My Sorry Letter 💌
+    </button>
+</div>
+
+<!-- 🌟 SORRY LETTER PAGE -->
+<div id="sorryPage" class="hiddenPage fade-in text-center bg-white/20 backdrop-blur-xl rounded-3xl p-6 max-w-md border border-white/30 shadow-xl">
+
+    <h1 class="text-3xl font-bold text-pink-700 mb-4 animate-name">My Sorry Letter 💌</h1>
+
+    <p class="text-lg text-white leading-relaxed mb-6">
+        Divuu…  
+        Kabhi kabhi galtiyan ho jaati hain…  
+        Par mera tere liye pyaar kabhi kam nahi hota.  
+        <br><br>
+        Tu meri zindagi ka sabse beautiful part hai.  
+        Agar tu naraz hai, toh main bhi theek nahi hoon.  
+        <br><br>
+        Sorry meri jaan…  
+        Chal ab normal ho jao na ❤️
+    </p>
+
+    <button id="backMain"
+        class="btn bg-pink-600 text-white px-6 py-2 rounded-full shadow-md">
+        ← Back
+    </button>
+</div>
+
+<!-- 🌟 SECRET LOVE PAGE -->
+<div id="secretPage" class="hiddenPage fade-in text-center p-6">
+
+    <h1 class="text-4xl font-bold text-white drop-shadow-lg mb-4 animate-name">
+        I LOVE YOU DIVUU ❤️💖
+    </h1>
+
+    <p class="text-xl text-white/90 mb-6 leading-relaxed">
+        Tu meri smile, meri peace, mera sab kuch hai.  
+        Teri har choti baat mujhe khush kar deti hai.  
+        Bas hamesha saath rehna. 💗
+    </p>
+
+    <button id="kissBtn"
+        class="btn bg-red-600 text-white px-6 py-2 rounded-full shadow-xl">
+        💋 Kiss Me
+    </button>
+</div>
+
+<!-- 🌟 FINAL KISS PAGE -->
+<div id="kissPage" class="hiddenPage fade-in text-center p-6">
+
+    <h1 class="text-5xl mb-6 text-white drop-shadow-xl animate-name">
+        💋💗 MWAHH DIVUU 💗💋
+    </h1>
+
+    <p class="text-2xl text-white/90">
+        This kiss is only for my Divuu…  
+        Ab bilkul bhi gussa allowed nahi 😘🔥
+    </p>
+
+</div>
+
+<script>
+// FLOATING HEARTS
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = Math.random() * 15 + 20 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}, 500);
+
+// ELEMENTS
+const yes = document.getElementById("yesBtn");
+const no = document.getElementById("noBtn");
+const sorryBtn = document.getElementById("sorryBtn");
+const backMain = document.getElementById("backMain");
+const kissBtn = document.getElementById("kissBtn");
+
+const mainPage = document.getElementById("mainPage");
+const loadingPage = document.getElementById("loadingPage");
+const sorryPage = document.getElementById("sorryPage");
+const secretPage = document.getElementById("secretPage");
+const kissPage = document.getElementById("kissPage");
+
+// LOADING → MAIN PAGE
+setTimeout(() => {
+    loadingPage.classList.add("hiddenPage");
+    mainPage.classList.remove("hiddenPage");
+}, 2500);
+
+// NO BUTTON RUNS
+no.addEventListener("mouseover", () => {
+    no.style.left = Math.random() * 250 + "px";
+    no.style.top = Math.random() * 160 + "px";
+});
+
+// YES → SECRET PAGE
+yes.addEventListener("click", () => {
+    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }});
+    mainPage.classList.add("hiddenPage");
+    secretPage.classList.remove("hiddenPage");
+});
+
+// SORRY PAGE OPEN
+sorryBtn.addEventListener("click", () => {
+    mainPage.classList.add("hiddenPage");
+    sorryPage.classList.remove("hiddenPage");
+});
+
+// BACK TO MAIN
+backMain.addEventListener("click", () => {
+    sorryPage.classList.add("hiddenPage");
+    mainPage.classList.remove("hiddenPage");
+});
+
+// KISS PAGE
+kissBtn.addEventListener("click", () => {
+    secretPage.classList.add("hiddenPage");
+    kissPage.classList.remove("hiddenPage");
+    confetti({ particleCount: 200, spread: 100 });
+});
+</script>
+
+</body>
+</html>
